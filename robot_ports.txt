@@ -1,0 +1,25 @@
+LeRobot hardware configuration (SO-101)
+=======================================
+
+Robot model: SO-101
+Python venv: ./venv  (Python 3.12 — Py3.14 incompatible with draccus)
+LeRobot type strings:
+  Leader:   so101_leader
+  Follower: so101_follower
+
+ARMS (USB serial):
+  LEADER:   /dev/cu.usbmodem5A680096771
+  FOLLOWER: /dev/cu.usbmodem58FA0963261
+
+CAMERAS (OpenCV indices, post-arm-cam removal):
+  index 0: workspace USB cam ("top") -- 640x480 @ 30fps used in scripts
+  index 1: Mac built-in FaceTime camera (skip) -- AVFoundation re-enumerated
+           it from idx 2 -> idx 1 once the second USB cam was unplugged
+  index 2: OBS Virtual Camera (skip)
+
+The previously-mounted arm/wrist USB cam ("front") was removed -- it wasn't
+providing enough environmental context. All record / deploy / teleop scripts
+now expose a single "top" camera; old datasets and trained checkpoints that
+used both cameras are not forward-compatible with the new single-cam setup.
+
+Snapshots: outputs/captured_images/probe_idx{0,1,2}.png
